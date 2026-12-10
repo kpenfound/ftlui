@@ -43,7 +43,7 @@ Importing `ftlui` registers every element and installs the design tokens on the 
 | --- | --- |
 | `ftl-panel` | Base window with a folder-tab heading. Variants: `default`, `event`, `danger`, `sunken`. Slots: `actions`, `footer` |
 | `ftl-button` | Outline button: amber on hover, filled when pressed. Variants: `primary`, `danger`, `ghost`. Supports `href`, `type="submit"` and `pulse`. A scripted `click()` on the element submits its form and is swallowed while disabled. `aria-label`, `aria-pressed`, `aria-expanded` and `aria-haspopup` on the element reach the control inside. Parts: `control`, `label` |
-| `ftl-tabs` / `ftl-tab` / `ftl-tab-panel` | Folder tabs over a framed panel, with arrow-key navigation |
+| `ftl-tabs` / `ftl-tab` / `ftl-tab-panel` | Folder tabs over a framed panel, with arrow-key navigation. `sticky` keeps the strip in view while a long panel scrolls, resting at `--ftl-tabs-sticky-top` |
 | `ftl-bar` | Segmented meter. `color="auto"` goes green, then yellow, then red as the value drops |
 | `ftl-power` | Stacked capacity bars: powered, ionized, unpowered, damaged. `interactive` lets people click to allocate |
 | `ftl-shields` | Shield pips with recharge progress |
