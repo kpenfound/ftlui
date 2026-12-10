@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { styleMap } from 'lit/directives/style-map.js';
 import { icons } from '../icons.js';
 import { base, clamp, label, ratioColor } from '../styles/shared.js';
 
@@ -171,7 +172,7 @@ export class FtlCrew extends LitElement {
           aria-valuemax=${max}
           aria-valuenow=${hp}
         >
-          <div style="width:${ratio * 100}%;background:${ratioColor(ratio)}"></div>
+          <div style=${styleMap({ width: `${ratio * 100}%`, background: ratioColor(ratio) })}></div>
         </div>
       </span>
     `;

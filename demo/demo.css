@@ -268,3 +268,8 @@ pre.out {
     padding-top: 64px;
   }
 }
+
+.demo.icons {
+  font-size: 28px;
+  gap: 18px;
+}

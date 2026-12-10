@@ -1,4 +1,5 @@
 import { LitElement, css, html } from 'lit';
+import { styleMap } from 'lit/directives/style-map.js';
 import { base } from '../styles/shared.js';
 
 interface Star {
@@ -176,7 +177,7 @@ export class FtlStarfield extends LitElement {
     const neb = this.nebula === 'none' ? 'transparent' : this.nebula;
     return html`
       <canvas aria-hidden="true"></canvas>
-      <div class="nebula" style="--_neb:${neb}" ?hidden=${this.nebula === 'none'}></div>
+      <div class="nebula" style=${styleMap({ '--_neb': neb })} ?hidden=${this.nebula === 'none'}></div>
       <div class="content"><slot></slot></div>
     `;
   }

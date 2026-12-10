@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing, type PropertyDeclarations } from 'lit';
+import { styleMap } from 'lit/directives/style-map.js';
 import { live } from 'lit/directives/live.js';
 import { icons } from '../icons.js';
 import { base, clamp, label } from '../styles/shared.js';
@@ -404,7 +405,7 @@ export class FtlSlider extends FormControl {
         <div class="segs">
           ${count <= 40
             ? Array.from({ length: count }, (_, i) => html`<div class="seg ${i < lit ? 'on' : ''}"></div>`)
-            : html`<div class="fill" style="width:${ratio * 100}%"></div>`}
+            : html`<div class="fill" style=${styleMap({ width: `${ratio * 100}%` })}></div>`}
         </div>
         <input
           type="range"

@@ -8,6 +8,7 @@ import { FtlChoice, FtlChoiceList } from './components/choice.js';
 import { FtlCrew } from './components/crew.js';
 import { FtlDialog } from './components/dialog.js';
 import { FtlCheckbox, FtlInput, FtlSlider, FtlToggle } from './components/form.js';
+import { FtlIcon } from './components/icon.js';
 import { FtlPanel } from './components/panel.js';
 import { FtlPower } from './components/power.js';
 import { FtlResource } from './components/resource.js';
@@ -27,6 +28,7 @@ export {
   FtlChoiceList,
   FtlCrew,
   FtlDialog,
+  FtlIcon,
   FtlInput,
   FtlPanel,
   FtlPower,
@@ -53,6 +55,7 @@ const registry: Record<string, CustomElementConstructor> = {
   'ftl-choice-list': FtlChoiceList,
   'ftl-crew': FtlCrew,
   'ftl-dialog': FtlDialog,
+  'ftl-icon': FtlIcon,
   'ftl-input': FtlInput,
   'ftl-panel': FtlPanel,
   'ftl-power': FtlPower,
@@ -98,6 +101,7 @@ declare global {
     'ftl-choice-list': FtlChoiceList;
     'ftl-crew': FtlCrew;
     'ftl-dialog': FtlDialog;
+    'ftl-icon': FtlIcon;
     'ftl-input': FtlInput;
     'ftl-panel': FtlPanel;
     'ftl-power': FtlPower;

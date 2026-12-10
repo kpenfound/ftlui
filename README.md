@@ -13,7 +13,7 @@ The components are framework-free custom elements built with [Lit](https://lit.d
 ```bash
 pnpm install
 pnpm dev        # demo + docs at http://localhost:5173
-pnpm build      # library -> dist/ftlui.js, dist/tokens.css, dist/types
+pnpm build      # library -> dist/ftlui.js, dist/ftlui.standalone.js, dist/tokens.css, dist/types
 pnpm build:demo # static demo site -> demo-dist/
 ```
 
@@ -31,6 +31,10 @@ Use it in a page:
 </ftl-panel>
 ```
 
+For a page with no bundler or import map, load `dist/ftlui.standalone.js` instead. It is the same module with Lit inlined, so one `<script type="module" src>` is enough.
+
+The components write no inline `style` attributes, and their styles are constructable stylesheets, so they run under a strict `style-src 'self'` content security policy.
+
 Importing `ftlui` registers every element and installs the design tokens on the document. If you need the tokens before JS runs, also import `ftlui/tokens.css`.
 
 ## Components
@@ -47,10 +51,11 @@ Importing `ftlui` registers every element and installs the design tokens on the 
 | `ftl-weapon` | Selectable slot card with power pips and a charge meter |
 | `ftl-crew` | Avatar, name and health row, with optional selection |
 | `ftl-dialog` | Modal event box on a native `<dialog>`. Picking a choice closes it and reports the value |
-| `ftl-choice-list` / `ftl-choice` | Numbered options. Keys 1–9 pick one. `variant="special"` shows blue unlocked options |
+| `ftl-choice-list` / `ftl-choice` | Numbered options. Keys 1–9 pick one. `variant="special"` shows blue unlocked options, `variant="danger"` red destructive ones |
 | `ftl-alert` | Info, success, warning or danger callout. Supports `blink` and `banner` |
 | `ftl-tooltip` | Framed tooltip on hover or focus |
 | `ftl-badge` | Small caps tag |
+| `ftl-icon` | A pixel glyph by `name`: `bolt`, `check`, `close`, `warning`, `shield`, `standby`, `plus`, `grid`, `crew`, `scrap`, `fuel`, `missiles`, `drones`. Takes the text colour and size |
 | `ftl-input`, `ftl-checkbox`, `ftl-toggle`, `ftl-slider` | Form-associated controls. They submit, reset and validate with a normal `<form>` |
 | `ftl-starfield` | Procedural drifting starfield with a nebula wash |
 

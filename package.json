@@ -11,6 +11,7 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/ftlui.js"
     },
+    "./standalone": "./dist/ftlui.standalone.js",
     "./tokens.css": "./dist/tokens.css"
   },
   "files": [
@@ -19,7 +20,7 @@
   "sideEffects": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json && cp src/styles/tokens.css dist/tokens.css",
+    "build": "vite build && vite build --config vite.standalone.config.ts && tsc -p tsconfig.build.json && cp src/styles/tokens.css dist/tokens.css",
     "build:demo": "vite build --config vite.demo.config.ts",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview --config vite.demo.config.ts"
