@@ -8,6 +8,7 @@ import { base, label } from '../styles/shared.js';
  * @slot - Button text.
  * @slot icon - Leading icon.
  * @csspart control - The native button or anchor.
+ * @csspart label - The text inside the control.
  * @fires click - Native click (suppressed while disabled).
  */
 export class FtlButton extends LitElement {
@@ -21,7 +22,13 @@ export class FtlButton extends LitElement {
     type: { type: String },
     href: { type: String },
     target: { type: String },
+    a11yLabel: { type: String, attribute: 'aria-label' },
+    a11yPressed: { type: String, attribute: 'aria-pressed' },
+    a11yExpanded: { type: String, attribute: 'aria-expanded' },
+    a11yHaspopup: { type: String, attribute: 'aria-haspopup' },
   };
+
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   /** `default` | `primary` (green, the "ready to go" action) | `danger` | `ghost` */
   declare variant: 'default' | 'primary' | 'danger' | 'ghost';
@@ -35,6 +42,11 @@ export class FtlButton extends LitElement {
   /** Renders as a link when set. */
   declare href: string;
   declare target: string;
+  /** `aria-label`, `aria-pressed`, `aria-expanded` and `aria-haspopup` set on the host are passed to the inner control. */
+  declare a11yLabel: string | undefined;
+  declare a11yPressed: string | undefined;
+  declare a11yExpanded: string | undefined;
+  declare a11yHaspopup: string | undefined;
 
   private _internals: ElementInternals;
 
@@ -48,6 +60,7 @@ export class FtlButton extends LitElement {
     this.href = '';
     this.target = '';
     this._internals = this.attachInternals();
+    this.addEventListener('click', this._onClick);
   }
 
   static styles = [
@@ -163,7 +176,9 @@ export class FtlButton extends LitElement {
     `,
   ];
 
-  private _onClick(e: MouseEvent) {
+  // Registered on the host first, so a scripted `host.click()` submits a form
+  // and a disabled button swallows the click before any page listener sees it.
+  private _onClick = (e: MouseEvent) => {
     if (this.disabled) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -173,10 +188,10 @@ export class FtlButton extends LitElement {
     if (!form || this.href) return;
     if (this.type === 'submit') form.requestSubmit();
     if (this.type === 'reset') form.reset();
-  }
+  };
 
   render() {
-    const inner = html`<slot name="icon"></slot><span class="label"><slot></slot></span>`;
+    const inner = html`<slot name="icon"></slot><span class="label" part="label"><slot></slot></span>`;
     if (this.href) {
       return html`<a
         class="control"
@@ -184,7 +199,7 @@ export class FtlButton extends LitElement {
         href=${ifDefined(this.disabled ? undefined : this.href)}
         target=${this.target || '_self'}
         aria-disabled=${this.disabled ? 'true' : 'false'}
-        @click=${this._onClick}
+        aria-label=${ifDefined(this.a11yLabel ?? undefined)}
         >${inner}</a
       >`;
     }
@@ -193,7 +208,10 @@ export class FtlButton extends LitElement {
       part="control"
       type="button"
       ?disabled=${this.disabled}
-      @click=${this._onClick}
+      aria-label=${ifDefined(this.a11yLabel ?? undefined)}
+      aria-pressed=${ifDefined((this.a11yPressed ?? undefined) as never)}
+      aria-expanded=${ifDefined((this.a11yExpanded ?? undefined) as never)}
+      aria-haspopup=${ifDefined((this.a11yHaspopup ?? undefined) as never)}
     >
       ${inner}
     </button>`;

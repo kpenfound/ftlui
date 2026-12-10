@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssom } from '../styles/cssom.js';
 import { base, clamp, label, signal, type SignalColor } from '../styles/shared.js';
 
 /**
@@ -129,14 +129,14 @@ export class FtlBar extends LitElement {
         aria-valuemin="0"
         aria-valuemax=${max}
         aria-valuenow=${value}
-        style=${styleMap({ '--_c': c })}
+        style=${cssom({ '--_c': c })}
       >
         ${segs > 0
           ? Array.from(
               { length: segs },
               (_, i) => html`<div class="seg ${i < lit ? 'on' : ''}" part="segment"></div>`,
             )
-          : html`<div class="fill" style=${styleMap({ width: `${ratio * 100}%` })}></div>`}
+          : html`<div class="fill" style=${cssom({ width: `${ratio * 100}%` })}></div>`}
       </div>
     `;
   }
