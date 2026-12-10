@@ -1,5 +1,7 @@
 # FTLUI
 
+**Live demo:** https://kpenfound.github.io/ftlui/
+
 Web components inspired by the starship interface of *FTL: Faster Than Light*: framed hull-plate panels, segmented hull meters, stacked power bars, shield pips and numbered event dialogs.
 
 The components are framework-free custom elements built with [Lit](https://lit.dev). They work in plain HTML, React, Vue, Svelte or Astro.
