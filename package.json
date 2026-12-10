@@ -1,0 +1,43 @@
+{
+  "name": "ftlui",
+  "version": "0.1.0",
+  "description": "Web components inspired by the starship interface of FTL: Faster Than Light. Unofficial fan project.",
+  "type": "module",
+  "main": "./dist/ftlui.js",
+  "module": "./dist/ftlui.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/ftlui.js"
+    },
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/styles/tokens.css dist/tokens.css",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --config vite.demo.config.ts"
+  },
+  "keywords": [
+    "web-components",
+    "lit",
+    "ui",
+    "ftl",
+    "game-ui",
+    "custom-elements"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0",
+    "vite": "^8.0.0"
+  }
+}

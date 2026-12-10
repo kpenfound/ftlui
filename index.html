@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-ftl-theme="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FTLUI</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%231a1e25' stroke='%23dde4e6' stroke-width='2'/%3E%3Crect x='4' y='9' width='8' height='2' fill='%2379ee55'/%3E%3Crect x='4' y='5' width='8' height='2' fill='%2379ee55'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/demo/demo.css" />
+    <script type="module" src="/demo/main.ts"></script>
+  </head>
+  <body>
+    <ftl-starfield class="hero">
+      <header class="hero-inner">
+        <p class="eyebrow">Web components for sites that want to feel like a starship</p>
+        <h1>FTL<span>UI</span></h1>
+        <p class="lede">
+          Framed panels, hull meters, power bars and event dialogs, built as framework-free custom elements.
+        </p>
+        <div class="hero-actions">
+          <ftl-button variant="primary" size="lg" pulse id="jump">Jump</ftl-button>
+          <ftl-button size="lg" href="#components">Components</ftl-button>
+        </div>
+        <div class="themes" role="group" aria-label="Theme">
+          <span>Theme</span>
+          <ftl-button size="sm" data-theme="">Default</ftl-button>
+          <ftl-button size="sm" data-theme="nebula">Nebula</ftl-button>
+          <ftl-button size="sm" data-theme="crimson">Crimson</ftl-button>
+          <ftl-button size="sm" data-theme="verdant">Verdant</ftl-button>
+          <ftl-button size="sm" data-theme="ion">Ion</ftl-button>
+        </div>
+      </header>
+    </ftl-starfield>
+
+    <main>
+      <!-- ============ HUD showcase ============ -->
+      <section class="hud" aria-label="Ship HUD demo">
+        <div class="hud-top">
+          <div class="hud-hull">
+            <ftl-bar id="hull" label="Hull" value="24" max="30" show-value size="lg"></ftl-bar>
+            <div class="hud-shields">
+              <ftl-shields id="shields" layers="4" value="2" charge="0.4"></ftl-shields>
+              <ftl-badge variant="blue">Evade 15%</ftl-badge>
+              <ftl-badge variant="green">O₂ 100%</ftl-badge>
+            </div>
+          </div>
+          <div class="hud-resources">
+            <ftl-resource kind="scrap" value="342" label="Scrap"></ftl-resource>
+            <ftl-resource kind="fuel" value="3" label="Fuel" low="3"></ftl-resource>
+            <ftl-resource kind="missiles" value="8" label="Missiles"></ftl-resource>
+            <ftl-resource kind="drones" value="2" label="Drones"></ftl-resource>
+          </div>
+        </div>
+
+        <div class="hud-mid">
+          <ftl-panel heading="Crew" class="hud-crew">
+            <div class="stack">
+              <ftl-crew name="Vasquez" health="100" selectable>Pilot</ftl-crew>
+              <ftl-crew name="Okonkwo" health="62" selectable>Engines</ftl-crew>
+              <ftl-crew name="Lindqvist" health="18" status="injured" selectable>Repair</ftl-crew>
+            </div>
+          </ftl-panel>
+
+          <ftl-panel heading="Systems" class="hud-systems">
+            <div class="systems">
+              <ftl-power capacity="8" power="4" label="Reactor" interactive id="reactor"></ftl-power>
+              <ftl-power capacity="4" power="2" label="Shields" interactive></ftl-power>
+              <ftl-power capacity="5" power="3" label="Engines" interactive></ftl-power>
+              <ftl-power capacity="3" power="1" damaged="1" label="Oxygen"></ftl-power>
+              <ftl-power capacity="4" power="3" ion="1" label="Weapons"></ftl-power>
+              <ftl-power capacity="2" power="0" damaged="2" label="Medbay"></ftl-power>
+            </div>
+          </ftl-panel>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="weapons" id="weapons">
+            <ftl-weapon name="Burst Laser" power="2" powered charge="0"></ftl-weapon>
+            <ftl-weapon name="Heavy Laser" power="1" powered charge="0"></ftl-weapon>
+            <ftl-weapon name="Artemis" power="1" powered charge="0">Uses 1 missile</ftl-weapon>
+            <ftl-weapon name="Ion Blast" power="1"></ftl-weapon>
+          </div>
+          <div class="hud-controls">
+            <ftl-button variant="danger" id="hit">Take hit</ftl-button>
+            <ftl-button id="repair">Repair</ftl-button>
+            <ftl-button variant="primary" id="event">Open event</ftl-button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Component reference ============ -->
+      <section id="components" class="docs">
+        <h2 class="section-title">Components</h2>
+
+        <article class="doc">
+          <h3>Panel <code>&lt;ftl-panel&gt;</code></h3>
+          <p>The base window: dark plate, bright rounded border, folder-tab heading.</p>
+          <div class="demo grid-3">
+            <ftl-panel heading="Default">A plain panel holds any content.</ftl-panel>
+            <ftl-panel heading="Event" variant="event">The event variant is blue-black and fits narrative text.</ftl-panel>
+            <ftl-panel heading="Breach" variant="danger">
+              Danger variant for destructive or urgent content.
+              <ftl-button slot="footer" size="sm" variant="danger">Vent</ftl-button>
+            </ftl-panel>
+          </div>
+          <pre><code>&lt;ftl-panel heading="Ship Status" variant="event"&gt;
+  ...
+  &lt;ftl-button slot="footer"&gt;OK&lt;/ftl-button&gt;
+&lt;/ftl-panel&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Button <code>&lt;ftl-button&gt;</code></h3>
+          <p>Light outline at rest, amber on hover, filled when pressed. Works as a form submit or a link.</p>
+          <div class="demo row">
+            <ftl-button>Default</ftl-button>
+            <ftl-button variant="primary">Primary</ftl-button>
+            <ftl-button variant="danger">Danger</ftl-button>
+            <ftl-button variant="ghost">Ghost</ftl-button>
+            <ftl-button disabled>Disabled</ftl-button>
+            <ftl-button size="sm">Small</ftl-button>
+            <ftl-button variant="primary" pulse>Pulse</ftl-button>
+          </div>
+          <pre><code>&lt;ftl-button variant="primary" pulse&gt;Jump&lt;/ftl-button&gt;
+&lt;ftl-button href="/docs"&gt;Docs&lt;/ftl-button&gt;
+&lt;ftl-button type="submit"&gt;Save&lt;/ftl-button&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Tabs <code>&lt;ftl-tabs&gt;</code></h3>
+          <p>Folder tabs over a framed panel. Arrow keys, Home and End move between tabs.</p>
+          <div class="demo">
+            <ftl-tabs>
+              <ftl-tab panel="upgrades">Upgrades</ftl-tab>
+              <ftl-tab panel="crew">Crew</ftl-tab>
+              <ftl-tab panel="cargo">Cargo</ftl-tab>
+              <ftl-tab panel="locked" disabled>Locked</ftl-tab>
+              <ftl-tab-panel name="upgrades">
+                <div class="upgrades">
+                  <div class="upgrade-row">
+                    <ftl-power capacity="8" power="4" label="Shields" orientation="horizontal"></ftl-power>
+                    <ftl-button size="sm">Upgrade · 60</ftl-button>
+                  </div>
+                  <div class="upgrade-row">
+                    <ftl-power capacity="8" power="3" label="Engines" orientation="horizontal"></ftl-power>
+                    <ftl-button size="sm">Upgrade · 25</ftl-button>
+                  </div>
+                  <div class="upgrade-row">
+                    <ftl-power capacity="8" power="6" damaged="1" label="Weapons" orientation="horizontal"></ftl-power>
+                    <ftl-button size="sm" disabled>Damaged</ftl-button>
+                  </div>
+                </div>
+              </ftl-tab-panel>
+              <ftl-tab-panel name="crew">Three crew aboard.</ftl-tab-panel>
+              <ftl-tab-panel name="cargo">The cargo hold is empty.</ftl-tab-panel>
+            </ftl-tabs>
+          </div>
+          <pre><code>&lt;ftl-tabs&gt;
+  &lt;ftl-tab panel="a"&gt;Upgrades&lt;/ftl-tab&gt;
+  &lt;ftl-tab panel="b"&gt;Crew&lt;/ftl-tab&gt;
+  &lt;ftl-tab-panel name="a"&gt;...&lt;/ftl-tab-panel&gt;
+  &lt;ftl-tab-panel name="b"&gt;...&lt;/ftl-tab-panel&gt;
+&lt;/ftl-tabs&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Bar <code>&lt;ftl-bar&gt;</code></h3>
+          <p>
+            Segmented meter. With <code>color="auto"</code> it goes green, then yellow below 50%, then red below 25%.
+          </p>
+          <div class="demo stack">
+            <ftl-bar label="Hull" value="27" max="30" show-value></ftl-bar>
+            <ftl-bar label="Hull" value="12" max="30" show-value></ftl-bar>
+            <ftl-bar label="Hull" value="5" max="30" show-value></ftl-bar>
+            <ftl-bar label="Upload" value="64" max="100" color="blue" show-value></ftl-bar>
+            <ftl-bar value="7" max="10" color="purple" size="sm"></ftl-bar>
+          </div>
+          <pre><code>&lt;ftl-bar label="Hull" value="12" max="30" show-value&gt;&lt;/ftl-bar&gt;
+&lt;ftl-bar value="64" max="100" color="blue"&gt;&lt;/ftl-bar&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Power <code>&lt;ftl-power&gt;</code> &amp; Shields <code>&lt;ftl-shields&gt;</code></h3>
+          <p>
+            Stacked bars for capacity and allocation: powered, ionized, unpowered, damaged. Add
+            <code>interactive</code> to let people click to allocate. Set <code>orientation="horizontal"</code> for
+            upgrade-style rows, and <code>--ftl-power-label-width</code> to line up several rows.
+          </p>
+          <div class="demo row align-end">
+            <ftl-power capacity="4" power="4" label="Full"></ftl-power>
+            <ftl-power capacity="4" power="2" label="Half"></ftl-power>
+            <ftl-power capacity="4" power="3" ion="1" label="Ion"></ftl-power>
+            <ftl-power capacity="4" power="2" damaged="1" label="Damaged"></ftl-power>
+            <ftl-power capacity="6" power="3" interactive label="Click me"></ftl-power>
+            <div class="stack">
+              <ftl-shields layers="4" value="4"></ftl-shields>
+              <ftl-shields layers="4" value="1" charge="0.6"></ftl-shields>
+            </div>
+          </div>
+          <div class="demo upgrades">
+            <ftl-power capacity="8" power="5" label="Reactor" orientation="horizontal" interactive></ftl-power>
+            <ftl-power capacity="8" power="2" ion="1" label="Weapons" orientation="horizontal"></ftl-power>
+            <ftl-power capacity="8" power="3" damaged="2" label="Oxygen" orientation="horizontal"></ftl-power>
+          </div>
+          <pre><code>&lt;ftl-power capacity="4" power="3" ion="1" damaged="0" label="Weapons" interactive&gt;&lt;/ftl-power&gt;
+&lt;ftl-power capacity="8" power="5" label="Reactor" orientation="horizontal"&gt;&lt;/ftl-power&gt;
+&lt;ftl-shields layers="4" value="1" charge="0.6"&gt;&lt;/ftl-shields&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Resource <code>&lt;ftl-resource&gt;</code> &amp; Badge <code>&lt;ftl-badge&gt;</code></h3>
+          <p>Inventory counters with built-in glyphs. Set <code>low</code> to warn when supply runs short.</p>
+          <div class="demo row">
+            <ftl-resource kind="scrap" value="1204"></ftl-resource>
+            <ftl-resource kind="fuel" value="2" low="3" label="Fuel"></ftl-resource>
+            <ftl-badge>Default</ftl-badge>
+            <ftl-badge variant="accent">New</ftl-badge>
+            <ftl-badge variant="green" solid>Online</ftl-badge>
+            <ftl-badge variant="red">Breach</ftl-badge>
+            <ftl-badge variant="blue">Lvl 3</ftl-badge>
+          </div>
+          <pre><code>&lt;ftl-resource kind="fuel" value="2" low="3" label="Fuel"&gt;&lt;/ftl-resource&gt;
+&lt;ftl-badge variant="green" solid&gt;Online&lt;/ftl-badge&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Weapon slot <code>&lt;ftl-weapon&gt;</code> &amp; Crew <code>&lt;ftl-crew&gt;</code></h3>
+          <p>
+            Selectable cards. A weapon slot shows power, charge and ready state, which also suits jobs, uploads or
+            cooldowns. A crew row is a person with a status.
+          </p>
+          <div class="demo row">
+            <ftl-weapon name="Unpowered" power="2"></ftl-weapon>
+            <ftl-weapon name="Charging" power="1" powered charge="0.45"></ftl-weapon>
+            <ftl-weapon name="Ready" power="3" powered charge="1"></ftl-weapon>
+            <ftl-weapon name="Selected" power="1" powered charge="1" selected></ftl-weapon>
+          </div>
+          <div class="demo row">
+            <ftl-crew name="Ada" health="100">Engineer</ftl-crew>
+            <ftl-crew name="Bram" health="40" selected selectable>Weapons</ftl-crew>
+            <ftl-crew name="Ceres" health="12" status="injured">Medbay</ftl-crew>
+          </div>
+          <pre><code>&lt;ftl-weapon name="Burst Laser" power="2" powered charge="0.45"&gt;&lt;/ftl-weapon&gt;
+&lt;ftl-crew name="Ada" health="80" selectable&gt;
+  &lt;img slot="avatar" src="ada.png" alt=""&gt; Engineer
+&lt;/ftl-crew&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Dialog <code>&lt;ftl-dialog&gt;</code> &amp; Choices <code>&lt;ftl-choice-list&gt;</code></h3>
+          <p>
+            A modal event box with numbered options. Press 1–9 to choose. Blue <code>special</code> options are for
+            choices unlocked by something the visitor has.
+          </p>
+          <div class="demo">
+            <ftl-panel variant="event" style="max-width: 560px">
+              <p style="margin-top: 0">
+                A battered merchant hails you. "Spare a little fuel? I can pay in scrap, or point you to a store."
+              </p>
+              <ftl-choice-list id="inline-choices">
+                <ftl-choice value="give">Give 2 fuel.</ftl-choice>
+                <ftl-choice value="scan" variant="special">(Long-range scanners) Check their cargo manifest.</ftl-choice>
+                <ftl-choice value="locked" disabled>(Requires cloaking) Slip away unseen.</ftl-choice>
+                <ftl-choice value="leave">Decline and move on.</ftl-choice>
+              </ftl-choice-list>
+            </ftl-panel>
+            <p class="out" id="choice-out" aria-live="polite"></p>
+          </div>
+          <pre><code>&lt;ftl-dialog heading="Distress Beacon" open&gt;
+  Story text...
+  &lt;ftl-choice-list slot="choices"&gt;
+    &lt;ftl-choice value="help"&gt;Answer the call.&lt;/ftl-choice&gt;
+    &lt;ftl-choice value="scan" variant="special"&gt;(Scanners) Probe first.&lt;/ftl-choice&gt;
+  &lt;/ftl-choice-list&gt;
+&lt;/ftl-dialog&gt;
+&lt;script&gt;dialog.addEventListener('ftl-close', e =&gt; e.detail.value)&lt;/script&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Alert <code>&lt;ftl-alert&gt;</code> &amp; Tooltip <code>&lt;ftl-tooltip&gt;</code></h3>
+          <div class="demo stack">
+            <ftl-alert heading="Sector scan">A store is two jumps away.</ftl-alert>
+            <ftl-alert variant="success" heading="Repairs complete">All systems nominal.</ftl-alert>
+            <ftl-alert variant="warning" heading="Fuel low">Three jumps of fuel remain.</ftl-alert>
+            <ftl-alert variant="danger" heading="Hull breach" blink>Oxygen is venting from the medbay.</ftl-alert>
+            <ftl-alert variant="warning" banner heading="Paused"></ftl-alert>
+          </div>
+          <div class="demo row" style="padding-top: 48px">
+            <ftl-tooltip heading="Burst Laser" content="Fires 3 shots. Charge time: 12s.">
+              <ftl-button>Hover me</ftl-button>
+            </ftl-tooltip>
+            <ftl-tooltip content="Below the trigger" placement="bottom">
+              <ftl-button>Bottom</ftl-button>
+            </ftl-tooltip>
+          </div>
+          <pre><code>&lt;ftl-alert variant="danger" heading="Hull breach" blink&gt;...&lt;/ftl-alert&gt;
+&lt;ftl-alert variant="warning" banner heading="Paused"&gt;&lt;/ftl-alert&gt;
+&lt;ftl-tooltip heading="Burst Laser" content="Fires 3 shots."&gt;
+  &lt;button&gt;?&lt;/button&gt;
+&lt;/ftl-tooltip&gt;</code></pre>
+        </article>
+
+        <article class="doc">
+          <h3>Form controls</h3>
+          <p>
+            <code>&lt;ftl-input&gt;</code>, <code>&lt;ftl-checkbox&gt;</code>, <code>&lt;ftl-toggle&gt;</code> and
+            <code>&lt;ftl-slider&gt;</code> are form-associated, so they submit with a normal <code>&lt;form&gt;</code>.
+          </p>
+          <form class="demo form-demo" id="form">
+            <ftl-input name="ship" label="Ship name" placeholder="Name your ship" required hint="Shown on the hangar screen."></ftl-input>
+            <ftl-input name="log" label="Captain's log" multiline rows="3"></ftl-input>
+            <ftl-slider name="volume" label="Music volume" value="7" max="10" show-value></ftl-slider>
+            <div class="row">
+              <ftl-checkbox name="tutorial" checked>Show tutorial</ftl-checkbox>
+              <ftl-checkbox name="hard">Hard mode</ftl-checkbox>
+              <ftl-toggle name="autopause" checked>Auto-pause</ftl-toggle>
+            </div>
+            <div class="row">
+              <ftl-button type="submit" variant="primary">Save</ftl-button>
+              <ftl-button type="reset">Reset</ftl-button>
+            </div>
+            <pre class="out" id="form-out" aria-live="polite"></pre>
+          </form>
+        </article>
+
+        <article class="doc">
+          <h3>Starfield <code>&lt;ftl-starfield&gt;</code></h3>
+          <p>Procedural drifting starfield with a nebula wash, like the page header. Content goes inside.</p>
+          <pre><code>&lt;ftl-starfield density="2" speed="12" nebula="var(--ftl-blue)"&gt;
+  &lt;h1&gt;Hello, captain&lt;/h1&gt;
+&lt;/ftl-starfield&gt;</code></pre>
+        </article>
+      </section>
+    </main>
+
+    <ftl-dialog id="dialog" heading="Distress Beacon">
+      <p>
+        You arrive at the source of a distress signal. A small freighter drifts with its engines dark. Life signs
+        flicker aboard, and so does something else.
+      </p>
+      <ftl-choice-list slot="choices">
+        <ftl-choice value="board">Send a team to board the freighter.</ftl-choice>
+        <ftl-choice value="scan" variant="special">(Advanced Sensors) Scan the second signal first.</ftl-choice>
+        <ftl-choice value="hail">Hail the freighter.</ftl-choice>
+        <ftl-choice value="leave">Leave them to their fate.</ftl-choice>
+      </ftl-choice-list>
+    </ftl-dialog>
+
+    <ftl-dialog id="jump-dialog" heading="Jump Drive" dismissible variant="default">
+      <p>Drive charged. Choose a destination on the sector map to jump.</p>
+      <ftl-button slot="footer" id="jump-ok" variant="primary">Engage</ftl-button>
+    </ftl-dialog>
+
+    <footer class="site-footer">
+      FTLUI is an unofficial fan project, inspired by the interface of <em>FTL: Faster Than Light</em> by Subset
+      Games. It is not affiliated with or endorsed by Subset Games and contains no game assets.
+    </footer>
+  </body>
+</html>
