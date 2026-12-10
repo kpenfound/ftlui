@@ -55,6 +55,7 @@ Importing `ftlui` registers every element and installs the design tokens on the 
 | `ftl-alert` | Info, success, warning or danger callout. Supports `blink` and `banner` |
 | `ftl-tooltip` | Framed tooltip on hover or focus |
 | `ftl-badge` | Small caps tag |
+| `ftl-icon` | A pixel glyph by `name`: `bolt`, `check`, `close`, `warning`, `shield`, `standby`, `plus`, `grid`, `crew`, `scrap`, `fuel`, `missiles`, `drones`. Takes the text colour and size |
 | `ftl-input`, `ftl-checkbox`, `ftl-toggle`, `ftl-slider` | Form-associated controls. They submit, reset and validate with a normal `<form>` |
 | `ftl-starfield` | Procedural drifting starfield with a nebula wash |
 

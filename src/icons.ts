@@ -36,6 +36,11 @@ export const icons = {
     <path fill="var(--ftl-surface-sunken, #000)" d="M7 5h2v5H7zM7 11h2v2H7z"/>`),
   bolt: wrap(svg`<path d="M9 0h3L9 6h4L5 16l2-7H3z"/>`),
   shield: wrap(svg`<path d="M3 1h10l1 1v6l-2 4-4 3-4-3-2-4V2z"/>`),
+  // Hollow ring: standing by, nothing running.
+  standby: wrap(svg`<path fill-rule="evenodd" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM6 5v1H5v4h1v1h4v-1h1V6h-1V5z"/>`),
+  plus: wrap(svg`<path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z"/>`),
+  // Four plates: a set of things.
+  grid: wrap(svg`<path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/>`),
 };
 
 export type IconName = keyof typeof icons;
