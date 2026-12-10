@@ -1,5 +1,5 @@
 import { LitElement, css, html } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssom } from '../styles/cssom.js';
 import { base, clamp, label } from '../styles/shared.js';
 
 /**
@@ -169,7 +169,7 @@ export class FtlWeapon extends LitElement {
     >
       <div class="pips">${Array.from({ length: Math.max(1, this.power) }, () => html`<div class="pip"></div>`)}</div>
       <div class="name label">${this.name}</div>
-      <div class="charge"><div style=${styleMap({ width: `${charge * 100}%` })}></div></div>
+      <div class="charge"><div style=${cssom({ width: `${charge * 100}%` })}></div></div>
       <div class="detail ${this._hasDetail ? '' : 'empty'}">
         <slot
           @slotchange=${(e: Event) =>

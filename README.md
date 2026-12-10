@@ -42,7 +42,7 @@ Importing `ftlui` registers every element and installs the design tokens on the 
 | Element | What it is |
 | --- | --- |
 | `ftl-panel` | Base window with a folder-tab heading. Variants: `default`, `event`, `danger`, `sunken`. Slots: `actions`, `footer` |
-| `ftl-button` | Outline button: amber on hover, filled when pressed. Variants: `primary`, `danger`, `ghost`. Supports `href`, `type="submit"` and `pulse` |
+| `ftl-button` | Outline button: amber on hover, filled when pressed. Variants: `primary`, `danger`, `ghost`. Supports `href`, `type="submit"` and `pulse`. A scripted `click()` on the element submits its form and is swallowed while disabled. `aria-label`, `aria-pressed`, `aria-expanded` and `aria-haspopup` on the element reach the control inside. Parts: `control`, `label` |
 | `ftl-tabs` / `ftl-tab` / `ftl-tab-panel` | Folder tabs over a framed panel, with arrow-key navigation |
 | `ftl-bar` | Segmented meter. `color="auto"` goes green, then yellow, then red as the value drops |
 | `ftl-power` | Stacked capacity bars: powered, ionized, unpowered, damaged. `interactive` lets people click to allocate |
@@ -56,7 +56,7 @@ Importing `ftlui` registers every element and installs the design tokens on the 
 | `ftl-tooltip` | Framed tooltip on hover or focus |
 | `ftl-badge` | Small caps tag |
 | `ftl-icon` | A pixel glyph by `name`: `bolt`, `check`, `close`, `warning`, `shield`, `standby`, `plus`, `grid`, `crew`, `scrap`, `fuel`, `missiles`, `drones`. Takes the text colour and size |
-| `ftl-input`, `ftl-checkbox`, `ftl-toggle`, `ftl-slider` | Form-associated controls. They submit, reset and validate with a normal `<form>` |
+| `ftl-input`, `ftl-checkbox`, `ftl-toggle`, `ftl-slider` | Form-associated controls. They submit, reset and validate with a normal `<form>`, and focusing the element focuses the control inside. `ftl-input multiline autogrow` grows with its text up to `--ftl-input-max-height`, and an `aria-label` on `ftl-input` names its field |
 | `ftl-starfield` | Procedural drifting starfield with a nebula wash |
 
 `index.html` has a live example and markup for every element.

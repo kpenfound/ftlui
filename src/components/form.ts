@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing, type PropertyDeclarations } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssom } from '../styles/cssom.js';
 import { live } from 'lit/directives/live.js';
 import { icons } from '../icons.js';
 import { base, clamp, label } from '../styles/shared.js';
@@ -7,6 +7,7 @@ import { base, clamp, label } from '../styles/shared.js';
 /** Shared plumbing for form-associated controls. */
 abstract class FormControl extends LitElement {
   static formAssociated = true;
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
   protected _internals: ElementInternals;
 
   static properties: PropertyDeclarations = {
@@ -405,7 +406,7 @@ export class FtlSlider extends FormControl {
         <div class="segs">
           ${count <= 40
             ? Array.from({ length: count }, (_, i) => html`<div class="seg ${i < lit ? 'on' : ''}"></div>`)
-            : html`<div class="fill" style=${styleMap({ width: `${ratio * 100}%` })}></div>`}
+            : html`<div class="fill" style=${cssom({ width: `${ratio * 100}%` })}></div>`}
         </div>
         <input
           type="range"
@@ -432,6 +433,8 @@ export class FtlSlider extends FormControl {
  */
 export class FtlInput extends FormControl {
   static properties = {
+    autogrow: { type: Boolean, reflect: true },
+    a11yLabel: { type: String, attribute: 'aria-label' },
     value: { type: String },
     label: { type: String },
     placeholder: { type: String },
@@ -450,6 +453,10 @@ export class FtlInput extends FormControl {
   /** Native input type (text, email, search, password, number...). */
   declare type: string;
   declare multiline: boolean;
+  /** With `multiline`: grow with the text, up to `--ftl-input-max-height`. */
+  declare autogrow: boolean;
+  /** `aria-label` set on the host names the inner field when there is no visible label. */
+  declare a11yLabel: string | undefined;
   declare rows: number;
   declare required: boolean;
   declare maxlength: number | undefined;
@@ -465,6 +472,7 @@ export class FtlInput extends FormControl {
     this.placeholder = '';
     this.type = 'text';
     this.multiline = false;
+    this.autogrow = false;
     this.rows = 4;
     this.required = false;
     this.maxlength = undefined;
@@ -498,6 +506,11 @@ export class FtlInput extends FormControl {
         padding: 8px 10px;
         caret-color: var(--ftl-accent);
         resize: vertical;
+      }
+      :host([autogrow]) textarea.field {
+        resize: none;
+        max-height: var(--ftl-input-max-height, 12em);
+        overflow-y: auto;
       }
       .field::placeholder {
         color: var(--ftl-text-dim);
@@ -544,6 +557,10 @@ export class FtlInput extends FormControl {
     } else {
       this._internals.setValidity({});
     }
+    if (field && this.multiline && this.autogrow) {
+      field.style.height = 'auto';
+      field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
+    }
   }
 
   focus(options?: FocusOptions) {
@@ -569,6 +586,7 @@ export class FtlInput extends FormControl {
           maxlength=${this.maxlength ?? nothing}
           ?required=${this.required}
           ?disabled=${this.disabled}
+          aria-label=${this.a11yLabel || nothing}
           aria-describedby=${this.hint ? 'hint' : nothing}
           .value=${live(this.value)}
           @input=${this._onInput}
@@ -583,6 +601,7 @@ export class FtlInput extends FormControl {
           autocomplete=${(this.autocomplete || nothing) as never}
           ?required=${this.required}
           ?disabled=${this.disabled}
+          aria-label=${this.a11yLabel || nothing}
           aria-describedby=${this.hint ? 'hint' : nothing}
           .value=${live(this.value)}
           @input=${this._onInput}

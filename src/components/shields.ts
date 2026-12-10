@@ -1,5 +1,5 @@
 import { LitElement, css, html } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssom } from '../styles/cssom.js';
 import { base, clamp } from '../styles/shared.js';
 
 /**
@@ -82,7 +82,7 @@ export class FtlShields extends LitElement {
       ${Array.from({ length: layers }, (_, i) => {
         if (i < value) return html`<div class="pip on" part="layer"></div>`;
         if (i === value && charge > 0)
-          return html`<div class="pip" part="layer"><div class="charge" style=${styleMap({ width: `${charge * 100}%` })}></div></div>`;
+          return html`<div class="pip" part="layer"><div class="charge" style=${cssom({ width: `${charge * 100}%` })}></div></div>`;
         return html`<div class="pip" part="layer"></div>`;
       })}
     </div>`;
