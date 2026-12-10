@@ -136,7 +136,7 @@ export class FtlBar extends LitElement {
               { length: segs },
               (_, i) => html`<div class="seg ${i < lit ? 'on' : ''}" part="segment"></div>`,
             )
-          : html`<div class="fill" style="width:${ratio * 100}%"></div>`}
+          : html`<div class="fill" style=${styleMap({ width: `${ratio * 100}%` })}></div>`}
       </div>
     `;
   }

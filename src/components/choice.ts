@@ -5,6 +5,7 @@ import { base } from '../styles/shared.js';
  * One numbered option in an event dialog.
  *
  * @slot - Option text.
+ * @csspart control - The native button.
  * @fires ftl-choose - Bubbles to the list. `detail.value` is this option's value.
  */
 export class FtlChoice extends LitElement {
@@ -16,8 +17,8 @@ export class FtlChoice extends LitElement {
   };
 
   declare value: string;
-  /** `default` | `special` (blue, for options unlocked by something you have) */
-  declare variant: 'default' | 'special';
+  /** `default` | `special` (blue, for options unlocked by something you have) | `danger` (red, for options that destroy something) */
+  declare variant: 'default' | 'special' | 'danger';
   declare disabled: boolean;
   /** Set by the parent list; drives the "1." prefix. */
   declare index: number;
@@ -51,11 +52,19 @@ export class FtlChoice extends LitElement {
       :host([variant='special']) button {
         color: var(--ftl-blue);
       }
+      :host([variant='danger']) button {
+        color: var(--ftl-red);
+      }
       button:hover,
       button:focus-visible {
         color: var(--ftl-accent);
         background: rgb(255 255 255 / 0.04);
         outline: none;
+      }
+      :host([variant='danger']) button:hover,
+      :host([variant='danger']) button:focus-visible {
+        color: var(--ftl-red);
+        background: color-mix(in srgb, var(--ftl-red) 12%, transparent);
       }
       button:focus-visible {
         box-shadow: inset 2px 0 0 var(--ftl-accent);
@@ -84,7 +93,7 @@ export class FtlChoice extends LitElement {
   }
 
   render() {
-    return html`<button aria-disabled=${this.disabled ? 'true' : 'false'} @click=${this.choose}>
+    return html`<button part="control" aria-disabled=${this.disabled ? 'true' : 'false'} @click=${this.choose}>
       <span class="n">${this.index}.</span><span><slot></slot></span>
     </button>`;
   }
