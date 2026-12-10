@@ -135,17 +135,28 @@ export class FtlTabPanel extends LitElement {
 /**
  * Folder-tab navigation over a framed panel, like a ship management screen.
  *
+ * With `sticky`, the tab strip stays at the top of the scrolling ancestor
+ * while a long panel scrolls under it, and carries the frame's top line with
+ * it.
+ *
  * @slot nav - `<ftl-tab>` elements.
  * @slot - `<ftl-tab-panel>` elements.
  * @fires ftl-tab-show - `detail.name` of the newly active panel.
+ * @cssprop --ftl-tabs-sticky-top - Where a sticky strip rests, from the top
+ *   of the scrolling ancestor. Defaults to 0.
+ * @cssprop --ftl-tabs-sticky-background - What a sticky strip paints behind
+ *   its tabs. Defaults to `--ftl-space`.
  */
 export class FtlTabs extends LitElement {
   static properties = {
     value: { type: String, reflect: true },
+    sticky: { type: Boolean, reflect: true },
   };
 
   /** Name of the active panel. Defaults to the first tab. */
   declare value: string;
+  /** Keeps the tab strip in view while the panel scrolls. */
+  declare sticky: boolean;
 
   private static _uid = 0;
   private _uid = ++FtlTabs._uid;
@@ -153,6 +164,7 @@ export class FtlTabs extends LitElement {
   constructor() {
     super();
     this.value = '';
+    this.sticky = false;
   }
 
   static styles = [
@@ -178,6 +190,20 @@ export class FtlTabs extends LitElement {
       .frame {
         padding: var(--ftl-pad);
         border-top-left-radius: var(--ftl-radius);
+      }
+      /* A sticky strip draws the frame's top line itself, so the line stays
+         under the tabs after the frame's own edge has scrolled away. At rest
+         it lies exactly over that edge, which is squared off to match. */
+      :host([sticky]) nav {
+        position: sticky;
+        top: var(--ftl-tabs-sticky-top, 0px);
+        z-index: 2;
+        background: var(--ftl-tabs-sticky-background, var(--ftl-space));
+        border-bottom: var(--ftl-border-width) solid var(--ftl-line);
+      }
+      :host([sticky]) .frame {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
       }
     `,
   ];
